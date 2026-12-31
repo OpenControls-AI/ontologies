@@ -127,7 +127,7 @@
       "dct:title": "ODRL Policy Language Specifications",
       "owl:versionInfo": "1.0",
       "dct:description": "This ontology describes the ODRL policy model and its vocabulary. It lets a reader decide which classes, properties and terms to use when writing or checking a machine-readable policy. It covers policies and their subclasses, rules, actions, assets, parties, constraints, short forms, and the vocabularies a policy can rely on.",
-      "dct:license": "CC0",
+      "dct:license": "CC BY 4.0",
       "skos:editorialNote": "Only in the full data file: 8 statements that two things are never the same; 10 other statements about terms, such as how many one has; 162 rules about what people must, should or may do; 4 fields that aren't tied to any one kind of thing; 4 fields with no kind of value given; 25 entries with no definition."
     },
     {

@@ -8,7 +8,7 @@ This ontology describes the ODRL policy model and its vocabulary. It lets a read
 - **Permanent name:** `https://opencontrols.ai/ontology/kah2g1`
 - **Latest version:** 1.0
 - **Editors:** Dorian Cougias (dorianc\@opencontrols.ai), Michael Flanagan (Michaelf\@moxywolf.com)
-- **License:** CC0. Words quoted from the source documents stay under those documents' own terms.
+- **License:** CC BY 4.0. Words quoted from the source documents stay under those documents' own terms.
 
 It is not a standard, and no standards body has endorsed it.
 

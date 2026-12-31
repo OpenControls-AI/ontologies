@@ -5,7 +5,7 @@
       {
         "version": "1.0",
         "folder": "1.0",
-        "at": "2026-12-31T22:42:03.659Z",
+        "at": "2026-12-31T22:50:13.077Z",
         "notes": "",
         "files": [
           "odrl-policy-language-specifications-1-0-model.html",
@@ -25,6 +25,6 @@
       "Dorian Cougias (dorianc@opencontrols.ai)",
       "Michael Flanagan (Michaelf@moxywolf.com)"
     ],
-    "license": "CC0"
+    "license": "CC BY 4.0"
   }
 ]
