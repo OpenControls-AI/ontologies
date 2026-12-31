@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "kah2g1",
+    "versions": [
+      {
+        "version": "1.0",
+        "folder": "1.0",
+        "at": "2026-12-31T22:42:03.659Z",
+        "notes": "",
+        "files": [
+          "odrl-policy-language-specifications-1-0-model.html",
+          "odrl-policy-language-specifications-1-0-vocabulary.html",
+          "odrl-policy-language-specifications-checks.html",
+          "odrl-policy-language-specifications-1-0-diagram.svg",
+          "odrl-policy-language-specifications-1-0-checks.ttl",
+          "odrl-policy-language-specifications-1-0.schema.json",
+          "odrl-policy-language-specifications-1-0.jsonld",
+          "odrl-policy-language-specifications-1-0.ttl"
+        ]
+      }
+    ],
+    "title": "ODRL Policy Language Specifications",
+    "about": "This ontology describes the ODRL policy model and its vocabulary. It lets a reader decide which classes, properties and terms to use when writing or checking a machine-readable policy. It covers policies and their subclasses, rules, actions, assets, parties, constraints, short forms, and the vocabularies a policy can rely on.",
+    "editors": [
+      "Dorian Cougias (dorianc@opencontrols.ai)",
+      "Michael Flanagan (Michaelf@moxywolf.com)"
+    ],
+    "license": "CC0"
+  }
+]
