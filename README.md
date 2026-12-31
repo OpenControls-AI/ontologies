@@ -4,23 +4,27 @@ Ontologies published by OpenControls. Each one names the things that matter in a
 
 ## Ontologies
 
-| Name | ID | Latest version | Subject |
+<!-- list: written by the publishing job -->
+| Name | ID | Latest version | Read it |
 |---|---|---|---|
 | None published here yet | | | |
+<!-- end of list -->
 
 ## Where things are
 
-Each ontology has one folder, named by its ID. Each published version has a folder inside it.
+Each ontology has one folder, named by its ID. Each published version has a folder inside it. When an editor publishes in [Passage to Axiom](https://ocontology.pplx.app), a job in this repository brings the files in, exactly as the app made them, and puts them online as web pages. It looks every few minutes. Nobody adds or edits these files by hand.
 
 ```
 README.md                 this list
-template/                 copy this to add an ontology
+ontologies.json           the same list, for software
+.github/                  the job that brings files in and puts them online
 <id>/
   README.md               name, subject, versions and changes
+  index.html              the same, as a web page
   <version>/              the files of one published version
 ```
 
-The folder uses the ID and not the name because a name can change and the ID can't. The same ID is in the ontology's web address, `https://opencontrols.ai/ontology/<id>`. Those addresses are the permanent names of the terms. They don't open as web pages yet.
+The folder uses the ID and not the name because a name can change and the ID can't. The same ID is in the ontology's web address, `https://opencontrols.ai/ontology/<id>`. Those addresses are the permanent names of the terms. They don't open as web pages yet, so use the links in the list above.
 
 ## Files in a version
 
@@ -38,12 +42,12 @@ File names start with the ontology's name and version, shown here as `<name>`.
 | `...-checks.html` | The questions the ontology was tested with, and the results |
 | `...-use-cases.html` | The use cases, if there are any |
 
-GitHub shows the HTML files as code. Download the model and vocabulary documents into the same folder to read them, so the links between them work.
+GitHub shows the HTML files as code. To read them as pages, use the links in the list above.
 
 ## Rules
 
-- A published version isn't edited. A correction becomes a new version.
-- Files come from the app that publishes the ontology and aren't changed by hand.
+- A published version isn't edited here. A correction is made in the app, as a new version or by unpublishing and publishing again. The history of this repository keeps what was there before.
+- Files come from the app and aren't changed by hand.
 - Quotations from a document that doesn't allow them to be republished are left out.
 - An ontology made from someone else's standard says so, and isn't presented as theirs.
 

@@ -1,0 +1,66 @@
+# Brings in what the editors publish in Passage to Axiom, and puts the web pages online.
+name: Publish
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  bring-in:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Bring in what is new
+        run: node .github/publish/sync.mjs
+        env:
+          MESSAGE: ${{ runner.temp }}/message.txt
+      - name: Save it
+        id: save
+        run: |
+          [ -f "$RUNNER_TEMP/message.txt" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git push -q origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+  pages:
+    needs: bring-in
+    if: always() && github.ref == 'refs/heads/main' && (needs.bring-in.outputs.changed == 'yes' || github.event_name != 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.go.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Choose what goes online
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          node -e 'const fs=require("fs"),o=process.argv[1];fs.cpSync("index.html",o+"/index.html");fs.cpSync("ontologies.json",o+"/ontologies.json");for(const x of JSON.parse(fs.readFileSync("ontologies.json","utf8")))fs.cpSync(x.id,o+"/"+x.id,{recursive:true})' "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+      - id: go
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
