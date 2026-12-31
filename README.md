@@ -7,7 +7,7 @@ Ontologies published by OpenControls. Each one names the things that matter in a
 <!-- list: written by the publishing job -->
 | Name | ID | Latest version | Read it |
 |---|---|---|---|
-| None published here yet | | | |
+| [Publishing test (will be removed)](rvmzvg/) | `rvmzvg` | 1.0 | [Web pages](https://opencontrols-ai.github.io/ontologies/rvmzvg/) |
 <!-- end of list -->
 
 ## Where things are
