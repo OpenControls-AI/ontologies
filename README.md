@@ -57,4 +57,8 @@ Dorian Cougias (dorianc@opencontrols.ai) and Michael Flanagan (Michaelf@moxywolf
 
 ## License
 
-No license has been chosen yet.
+The ontologies here are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The full text is in [LICENSE](LICENSE). You may share and adapt them, for any purpose, if you give credit, link to the license and say what you changed.
+
+Credit: OpenControls, the ontology's name and version, and its web address.
+
+Words quoted from source documents aren't covered. They stay under those documents' own terms.

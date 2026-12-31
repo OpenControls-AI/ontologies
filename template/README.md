@@ -6,7 +6,7 @@ One or two sentences: what it covers and who it is for.
 - **Address:** `https://opencontrols.ai/ontology/<id>`
 - **Latest version:** 1.0
 - **Editors:** names and email addresses
-- **License:** the license, or "None stated"
+- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Words quoted from the source documents stay under their own terms.
 - **Made from:** the source documents, each with a link
 
 If it was made from someone else's standard, say whose, and that this isn't their publication.
