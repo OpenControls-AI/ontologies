@@ -11,7 +11,7 @@ const REPO = process.env.GITHUB_REPOSITORY || "OpenControls-AI/ontologies", NAME
 const PAGES = `https://${REPO.split("/")[0].toLowerCase()}.github.io/${REPO.split("/")[1]}`;
 const LIST = "ontologies.json", START = "<!-- list: written by the publishing job -->", END = "<!-- end of list -->";
 const ID = /^[0-9a-hjkmnp-tv-z]{6}$/, FOLDER = /^[A-Za-z0-9](?:[A-Za-z0-9.-]{0,60}[A-Za-z0-9])?$/, FILE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,180}\.(?:html|ttl|owl|rdf|jsonld|json|svg)$/;
-const NAME = [[/-model\.html$/, "Model"], [/-vocabulary\.html$/, "Vocabulary"], [/-use-cases\.html$/, "Use cases"], [/-checks\.html$/, "Checks and results"], [/-diagram\.svg$/, "Diagram"], [/-checks\.ttl$/, "Checking file (SHACL)"], [/\.schema\.json$/, "Schema in GRC Schema's layout"], [/\.jsonld$/, "JSON-LD schema"], [/\.ttl$/, "Data file (OWL, Turtle)"]];
+const NAME = [[/-model\.html$/, "Model"], [/-vocabulary\.html$/, "Vocabulary"], [/-semantics\.html$/, "Semantics"], [/-use-cases\.html$/, "Use cases"], [/-checks\.html$/, "Checks and results"], [/-diagram\.svg$/, "Diagram"], [/-checks\.ttl$/, "Checking file (SHACL)"], [/\.schema\.json$/, "Schema in GRC Schema's layout"], [/\.jsonld$/, "JSON-LD schema"], [/\.ttl$/, "Data file (OWL, Turtle)"]];
 const named = (f) => NAME.find(([x]) => x.test(f))?.[1] ?? f, order = (f) => { const n = NAME.findIndex(([x]) => x.test(f)); return n < 0 ? 99 : n; };
 
 const need = (ok, why) => { if (!ok) throw new Error(why); }, words = (x, most) => typeof x === "string" && x.length <= most;
