@@ -1,0 +1,690 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dct": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/",
+    "Action": "https://opencontrols.ai/ontology/qk5c8w#Action",
+    "Agreement": "https://opencontrols.ai/ontology/qk5c8w#Agreement",
+    "Asset": "https://opencontrols.ai/ontology/qk5c8w#Asset",
+    "AssetCollection": "https://opencontrols.ai/ontology/qk5c8w#AssetCollection",
+    "Assignee": "https://opencontrols.ai/ontology/qk5c8w#Assignee",
+    "Assigner": "https://opencontrols.ai/ontology/qk5c8w#Assigner",
+    "CompactPolicy": "https://opencontrols.ai/ontology/qk5c8w#CompactPolicy",
+    "ConflictStrategy": "https://opencontrols.ai/ontology/qk5c8w#ConflictStrategy",
+    "Constraint": "https://opencontrols.ai/ontology/qk5c8w#Constraint",
+    "Duty": "https://opencontrols.ai/ontology/qk5c8w#Duty",
+    "FailureLink": "https://opencontrols.ai/ontology/qk5c8w#FailureLink",
+    "LogicalConstraint": "https://opencontrols.ai/ontology/qk5c8w#LogicalConstraint",
+    "Offer": "https://opencontrols.ai/ontology/qk5c8w#Offer",
+    "Party": "https://opencontrols.ai/ontology/qk5c8w#Party",
+    "PartyCollection": "https://opencontrols.ai/ontology/qk5c8w#PartyCollection",
+    "Permission": "https://opencontrols.ai/ontology/qk5c8w#Permission",
+    "Policy": "https://opencontrols.ai/ontology/qk5c8w#Policy",
+    "Prohibition": "https://opencontrols.ai/ontology/qk5c8w#Prohibition",
+    "Refinement": "https://opencontrols.ai/ontology/qk5c8w#Refinement",
+    "Rule": "https://opencontrols.ai/ontology/qk5c8w#Rule",
+    "Set": "https://opencontrols.ai/ontology/qk5c8w#Set",
+    "dataType": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#dataType"
+    },
+    "has": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#has"
+    },
+    "hasAssigner": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasAssigner"
+    },
+    "hasConsequence": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasConsequence",
+      "@type": "@id"
+    },
+    "hasFailure": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasFailure",
+      "@type": "@id"
+    },
+    "hasFunction": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasFunction",
+      "@type": "@id"
+    },
+    "hasObligation": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasObligation",
+      "@type": "@id"
+    },
+    "hasPermission": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasPermission",
+      "@type": "@id"
+    },
+    "hasProhibition": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasProhibition",
+      "@type": "@id"
+    },
+    "hasRemedy": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasRemedy",
+      "@type": "@id"
+    },
+    "hasTarget": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasTarget",
+      "@type": "@id"
+    },
+    "inheritFrom": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#inheritFrom"
+    },
+    "isAssigneeOf": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#isAssigneeOf",
+      "@type": "@id"
+    },
+    "isAssignerOf": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#isAssignerOf",
+      "@type": "@id"
+    },
+    "leftOperand": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#leftOperand"
+    },
+    "operator": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#operator"
+    },
+    "profile": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#profile"
+    },
+    "relation": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#relation"
+    },
+    "replaces": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#replaces",
+      "@type": "@id"
+    },
+    "rightOperandReference": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#rightOperandReference"
+    },
+    "source": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#source"
+    },
+    "status": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#status"
+    },
+    "type": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#type"
+    },
+    "uid": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#uid"
+    },
+    "unit": {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#unit"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w",
+      "@type": "owl:Ontology",
+      "dct:title": "Publishing test (will be removed)",
+      "owl:versionInfo": "1.0",
+      "dct:description": "This ontology models the core of the ODRL policy language. It lets a reader describe which actions are allowed, forbidden or required for a party and an asset, under what conditions, and what follows when a requirement goes unmet. It covers policies, rules, actions, assets, parties, constraints and failure links.",
+      "dct:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "skos:editorialNote": "Only in the full data file: 16 statements that two things are never the same; 14 other statements about terms, such as how many one has; 202 rules about what people must, should or may do; 2 fields that aren't tied to any one kind of thing; 2 fields with no kind of value given; 25 entries with no definition."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Action",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Action",
+      "rdfs:comment": "An operation that can be exercised on an Asset, whose meaning depends on the Rule that uses it."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Agreement",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Agreement",
+      "rdfs:comment": "A Policy that records Rules granted from an assigner Party to an assignee Party.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Asset",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Asset",
+      "rdfs:comment": "A resource, or a collection of resources, that a Rule can be about."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#AssetCollection",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Asset Collection",
+      "rdfs:comment": "An Asset that is a single resource standing for a set of member resources.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Asset"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Assignee",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Assignee",
+      "rdfs:comment": "A Party role, given through the function property, of receiving a Rule.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Assigner",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Assigner",
+      "rdfs:comment": "A Party role, given through the function property, of issuing a Rule.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#CompactPolicy",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Compact Policy",
+      "rdfs:comment": "A Policy that states properties shared by every Rule once at the Policy root, to be expanded into atomic Rules for processing."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#ConflictStrategy",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Conflict Strategy",
+      "rdfs:comment": "A Policy setting for resolving clashes, defaulting to invalid."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Constraint",
+      "rdfs:comment": "A boolean expression that refines an Action, Party or Asset collection or sets conditions on a Rule."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Duty",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Duty",
+      "rdfs:comment": "A Rule that is the obligation to exercise an agreed Action.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#FailureLink",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Failure Link",
+      "rdfs:comment": "A link, through the failure property, from a Rule to an agreed Duty, expressed as a consequence or a remedy."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#LogicalConstraint",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Logical Constraint",
+      "rdfs:comment": "A Constraint that combines two or more existing Constraints with one logical operand.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Offer",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Offer",
+      "rdfs:comment": "A Policy that proposes Rules from an assigner Party without granting them.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Party",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Party",
+      "rdfs:comment": "An entity, or a collection of entities, that undertakes a functional role in a Rule."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#PartyCollection",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Party Collection",
+      "rdfs:comment": "A Party that is a single entity standing for a set of member entities.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Permission",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Permission",
+      "rdfs:comment": "A Rule that expresses the ability to exercise an Action over an Asset, and is disjoint from Prohibition and Duty.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Policy",
+      "rdfs:comment": "A document that groups one or more Rules and fixes how they are read together."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Prohibition",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Prohibition",
+      "rdfs:comment": "A Rule that disallows an Action over an Asset when its Constraints are satisfied.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Refinement",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Refinement",
+      "rdfs:comment": "A Constraint attached through the refinement property that narrows an Action, Asset Collection or Party Collection.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Rule",
+      "rdfs:comment": "An abstract concept that represents the common characteristics of Permissions, Prohibitions, and Duties, and relates one Action."
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#Set",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Set",
+      "rdfs:comment": "A Policy subclass that must contain a target Asset and at least one Rule.",
+      "rdfs:subClassOf": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#dataType",
+      "@type": "rdf:Property",
+      "rdfs:label": "data type",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#has",
+      "@type": "rdf:Property",
+      "rdfs:label": "has"
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasAssigner",
+      "@type": "rdf:Property",
+      "rdfs:label": "has assigner"
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasConsequence",
+      "@type": "rdf:Property",
+      "rdfs:label": "has consequence",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Duty"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Duty"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasFailure",
+      "@type": "rdf:Property",
+      "rdfs:label": "has failure",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasFunction",
+      "@type": "rdf:Property",
+      "rdfs:label": "has function",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasObligation",
+      "@type": "rdf:Property",
+      "rdfs:label": "has obligation",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Duty"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasPermission",
+      "@type": "rdf:Property",
+      "rdfs:label": "has permission",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Permission"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasProhibition",
+      "@type": "rdf:Property",
+      "rdfs:label": "has prohibition",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Prohibition"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasRemedy",
+      "@type": "rdf:Property",
+      "rdfs:label": "has remedy",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Prohibition"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Duty"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#hasTarget",
+      "@type": "rdf:Property",
+      "rdfs:label": "has target",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Asset"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#inheritFrom",
+      "@type": "rdf:Property",
+      "rdfs:label": "inherit from",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#isAssigneeOf",
+      "@type": "rdf:Property",
+      "rdfs:label": "is assignee of",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#isAssignerOf",
+      "@type": "rdf:Property",
+      "rdfs:label": "is assigner of",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#leftOperand",
+      "@type": "rdf:Property",
+      "rdfs:label": "left operand",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#operator",
+      "@type": "rdf:Property",
+      "rdfs:label": "operator",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#profile",
+      "@type": "rdf:Property",
+      "rdfs:label": "profile",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#relation",
+      "@type": "rdf:Property",
+      "rdfs:label": "relation",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Asset"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#replaces",
+      "@type": "rdf:Property",
+      "rdfs:label": "replaces",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#rightOperandReference",
+      "@type": "rdf:Property",
+      "rdfs:label": "right operand reference",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#source",
+      "@type": "rdf:Property",
+      "rdfs:label": "source",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#AssetCollection"
+        },
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#PartyCollection"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#status",
+      "@type": "rdf:Property",
+      "rdfs:label": "status",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#type",
+      "@type": "rdf:Property",
+      "rdfs:label": "type",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Asset"
+        },
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Party"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#uid",
+      "@type": "rdf:Property",
+      "rdfs:label": "uid",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Policy"
+        },
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Asset"
+        },
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Rule"
+        },
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        },
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Duty"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    },
+    {
+      "@id": "https://opencontrols.ai/ontology/qk5c8w#unit",
+      "@type": "rdf:Property",
+      "rdfs:label": "unit",
+      "schema:domainIncludes": [
+        {
+          "@id": "https://opencontrols.ai/ontology/qk5c8w#Constraint"
+        }
+      ],
+      "schema:rangeIncludes": [
+        {
+          "@id": "http://www.w3.org/2001/XMLSchema#string"
+        }
+      ]
+    }
+  ]
+}
