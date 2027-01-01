@@ -1,0 +1,778 @@
+# Checks for Publishing test (will be removed), version 1.0
+#
+# What this is
+#   A SHACL file. Give it to any SHACL checker. Load your data and the ontology's data file together as the data, so kinds and named values are known.
+#   Fixed code wrote it from the published ontology. No model took part. The same version always gives the same checks.
+#   Don't edit it. To change a check, change the statement it comes from and publish a new version.
+#
+# How to read a result
+#   Violation: the data breaks a statement.
+#   Warning: a relation touches something that isn't marked as the kind expected. It may be wrong, or the data may just not say what it is.
+#   A missing fact fails here. In the ontology itself a missing fact only means it isn't known.
+#
+# Checked: 68
+#
+# Not checked here: 202
+#   Rules about what someone must, should or may do. Whether they were kept depends on what happened:
+#   - When the policy has more than one rule, policy authors may put elements common to every rule once at the root of the policy, making it a compact policy.
+#   - When the permission should hold only in a specific circumstance, policy authors may attach one or more Constraints to a Permission to limit when it is valid, such as by place or by time.
+#   - When the Action should apply only in a narrower case, such as a single delivery channel, policy authors may attach a refinement to an Action to narrow where the Action applies.
+#   - When a policy template is introduced into the data model, policy modellers should support policy instances that include explicit data and variables for values defined by parameters provided by an access to the template.
+#   - Policy modellers should extend the data model to support the versioning of a policy.
+#   - Policy modellers should specify a means for expressing a version of a policy, in addition to the existing identifiers of the policy.
+#   - Policy authors should be able to define the price for the payment duties of all permissions of a policy in one global place, instead of on each permission.
+#   - When a payment duty is needed for permissions of a policy, as the data model currently works, policy authors must define the payment duty on each permission individually.
+#   - Policy authors should be able to define policies of type Assertion.
+#   - When the RightsML 1.1 Profile is used, policy authors should use the actions aggregate, annotate, attribute and delete.
+#   - When the Constraint is actionRequestReceived or requestedActionsPerformed under the RightsML 1.1 Profile, policy authors must give a right operand of either true or false.
+#   - Content producers may state in a clear way which actions are permitted and which are prohibited, to prevent misuse.
+#   - Policy authors must give each Policy one uid property value, an IRI that identifies the Policy.
+#   - Policy authors must give each Policy at least one permission, prohibition or obligation property value of type Rule.
+#   - When the Policy is an Offer, policy authors must give each Offer one assigner property value of type Party.
+#   - When the Policy is an Agreement, policy authors must give each Agreement one assigner property value and one assignee property value, both of type Party.
+#   - Policy authors may give a Policy none, one or many profile property values, each an IRI naming an ODRL Profile the Policy conforms to.
+#   - Policy authors may give a Policy none or one conflict property value of type ConflictTerm to say how to handle Policy conflicts.
+#   - When the Policy uses an ODRL Profile that declares the vocabulary of its expressions, instead of only ODRL Core Vocabulary terms, policy authors must use the profile property to give the IRIs of the ODRL Profiles used.
+#   - Policy authors may declare action, relation and function properties once on the Policy when they are shared by all its Rules.
+#   - Policy authors may attach a duty property to a Permission, naming an agreed Action that must be exercised as a pre-condition to being granted the Permission.
+#   - Policy authors may give a Policy none, one or many inheritFrom values, each an IRI naming a parent Policy that the child Policy inherits from.
+#   - Policy authors may subclass an ODRL Policy to describe its context of use more precisely, adding constraints that ODRL processors must understand.
+#   - Vocabulary authors may document additional Policy subclasses in the ODRL Common Vocabulary or in ODRL Profiles.
+#   - Ontology engineers must model the Policy class as disjoint from all Policy subclasses, unless the subclass is Set.
+#   - Policy authors may give an Asset none, one or many partOf values, each an AssetCollection that the Asset belongs to.
+#   - Policy authors may give an AssetCollection one source value, an IRI that references the AssetCollection.
+#   - Policy authors may give an AssetCollection none, one or many refinement values of type Constraint.
+#   - ODRL validators must support target as a sub-property of relation, which marks the Asset as the primary subject to which the Rule action directly applies.
+#   - Vocabulary authors may define additional relation subtype properties in the ODRL Common Vocabulary and ODRL Profiles.
+#   - When hasPolicy has been asserted between a metadata expression and an ODRL Policy, ODRL processors must infer that the Asset identified by the metadata expression is the target Asset of every Rule of that Policy.
+#   - Policy authors should give a Party one uid value, an IRI that identifies the Party.
+#   - Policy authors may give a Party none, one or many partOf values, each a PartyCollection that the Party is a member of.
+#   - Policy authors may give a PartyCollection one source value, an IRI that references the PartyCollection.
+#   - Policy authors may give a PartyCollection none, one or many refinement values of type Constraint.
+#   - Rule authors must give every Rule exactly one action property value of type Action.
+#   - Rule authors must give every Permission one target property value of type Asset.
+#   - Rule authors may attach none, one or many duties to a Permission through the duty property.
+#   - Rule authors may link none, one or many failure property values of type Rule to a Rule.
+#   - When all refinements of the Action are satisfied, all constraints are satisfied and all duties are fulfilled, parties may exercise a permitted Action on an Asset.
+#   - Action authors must give every Action other than use and transfer one includedIn property value of type Action, so each Action traces back to use or transfer.
+#   - Constraint authors must give every Constraint either one rightOperand or one rightOperandReference.
+#   - Constraint authors must not give a Constraint both a rightOperand and a rightOperandReference.
+#   - When multiple Constraints apply to the same Rule, Action, Party Collection or Asset Collection, parties must satisfy all of the Constraints that apply to the same Rule, Action or Party/Asset Collection.
+#   - ODRL validators must support the assigner and assignee sub-properties of function.
+#   - Ontology engineers may define additional function subtype properties in the ODRL Common Vocabulary and ODRL Profiles.
+#   - ODRL tool builders may reference an ODRL Policy class with the assignerOf and assigneeOf properties.
+#   - If assignerOf has been asserted between a metadata expression and an ODRL Policy, ODRL tools must infer that the identified Party undertakes the assigner role of all the Rules of that Policy.
+#   - If assigneeOf has been asserted between a metadata expression and an ODRL Policy, ODRL tools must infer that the identified Party undertakes the assignee role of all the Rules of that Policy.
+#   - Ontology engineers may give an Action none, one or more refinement property values of type Constraint.
+#   - Ontology engineers may give an Action none, one or more implies property values of type Action.
+#   - Ontology engineers must define Action terms using the includedIn property, referring to an encompassing Action with use or transfer as the top-level parent term.
+#   - ODRL Profiles may adopt the standard set of generic Actions defined in the ODRL Common Vocabulary.
+#   - Ontology engineers may give a Constraint none or one uid property value of type IRI to identify it.
+#   - Ontology engineers must give a Constraint one leftOperand property value of type LeftOperand.
+#   - Ontology engineers must give a Constraint one operator property value of type Operator.
+#   - Ontology engineers may give a Constraint none or one dataType property value for the data type of the rightOperand or rightOperandReference.
+#   - Ontology engineers may give a Constraint none or one unit property value of type IRI to set the unit of the rightOperand or rightOperandReference value.
+#   - Ontology engineers may give a Constraint none or one status property value.
+#   - Ontology engineers must define leftOperand instances clearly to indicate the semantics of the Constraint.
+#   - When a Constraint uses rightOperandReference, ODRL evaluators must de-reference the IRI of a rightOperandReference first to obtain the actual rightOperand value.
+#   - When a Constraint has a status value, ODRL evaluators must use the status value in the comparison expression.
+#   - Ontology engineers must give a Logical Constraint one operand sub-property whose value is a list of the existing Constraint instances.
+#   - ODRL evaluators must support the or, xone, and and andSequence sub-properties of operand.
+#   - When the Action is related to a Prohibition, parties must not exercise the Action on the target Asset.
+#   - If the Prohibition has been infringed by the action being exercised, parties bound by a Prohibition must fulfil all of the remedy Duties to set the Prohibition to the state not infringed.
+#   - Policy authors must give a Prohibition one target property value of type Asset.
+#   - When the Duty is referenced by a Rule with the duty or obligation properties, policy authors may give a Duty none, one or many consequence property values of type Duty.
+#   - Policy authors must not use the consequence property on a Duty that is already a consequence for a Permission duty or Policy obligation.
+#   - Policy authors must not let a remedy refer to a Duty that includes a consequence Duty.
+#   - If a Permission has several Duties, parties with a Permission that has Duties must agree to fulfil all of the Duties.
+#   - Policy authors may specify a Duty as a pre-condition using the duty property from the Permission to the Duty.
+#   - Policy authors may hold properties at the Policy level that are shared by all its Rules, as a short-cut for compact serialisations.
+#   - When processing the Policy for conformance, policy processors should expand compact Policies to atomic Policies.
+#   - When a child Policy inherits from parent Policies using inheritFrom, policy authors must not make an inheritance circular.
+#   - Parties bound by a Permission's duty must fulfil the agreed duty.
+#   - Policy authors may give a Prohibition none or one assigner and none or one assignee, each of type Party.
+#   - Policy authors may give a Prohibition none, one, or more remedy values of type Duty.
+#   - When the action of the Prohibition has been exercised, parties bound by a Prohibition must fulfil the remedy Duty.
+#   - When the action of the Duty has not been exercised, parties bound by a Duty must also fulfil all of its consequences, which are additional Duties, to fulfil the Duty.
+#   - Policy authors may give a Duty none or one target value of type Asset, the primary Asset the Duty directly applies to.
+#   - Policy authors may give a Duty none or one assigner and none or one assignee, each of type Party.
+#   - When the Duty is referenced by a Rule with the duty or obligation properties, policy authors may give a Duty none, one or many consequence values of type Duty.
+#   - Parties obligated to perform a Duty must have the ability to exercise the Duty Action.
+#   - Parties obligated to perform a Duty must satisfy the Duty.
+#   - When the duty or obligation is not fulfilled, parties bound by a duty or obligation must fulfil both the original duty or obligation and the consequence Duties.
+#   - When a consequence has been triggered and the original constraints or refinements can no longer be satisfied, ODRL implementations should provide mechanisms that let the original duty or obligation be satisfied after a consequence is triggered.
+#   - When the Duty is already a consequence for a Permission duty or Policy obligation, policy authors must not use the consequence property.
+#   - Policy authors may include an obligation to fulfil a Duty in a Policy.
+#   - Policy authors may include a consequence of not fulfilling an obligation in a Policy.
+#   - Policy authors may include a consequence Duty for not fulfilling a Permission duty or Policy obligation.
+#   - When the duty or obligation has a consequence Duty, parties bound by a Permission duty or Policy obligation must fulfil all consequence Duties to set the final state of the duty or obligation to fulfilled.
+#   - When the Prohibition action is exercised, parties bound by a Prohibition must fulfil all remedy Duties to set the Prohibition to the state not infringed.
+#   - Policy authors must not refer from a remedy to a Duty that includes a consequence Duty.
+#   - When a Policy has Rules with multiple Assets, Parties or Actions, policy processors should process a compact Policy into its normative atomic equivalent.
+#   - When all refinements are satisfied and all constraints are satisfied, parties subject to a Prohibition must not exercise the prohibited action on the Asset.
+#   - When using the Policy Rules Composition to combine common properties in a single Rule, policy authors may relate a single Rule to multiple Assets, Parties and Actions, extending the cardinality requirements of the ODRL Information Model.
+#   - When the Policy is a Set, policy authors must include a target Asset and at least one Rule in a Set Policy.
+#   - When the Policy is an Agreement, policy authors must include at least one Permission or Prohibition rule, a Party with Assigner function, and a Party with Assignee function (in the same Permission or Prohibition) in an Agreement Policy.
+#   - When the Policy is an Offer, policy authors must include at least one Permission or Prohibition rule and a Party with Assigner function (in the same Permission or Prohibition) in an Offer Policy.
+#   - When the Policy is an Offer that contains an Assignee Party, policy authors must not grant any privileges to a Party with Assignee function in an Offer Policy.
+#   - When the Policy is using an ODRL Profile, policy authors must state the profile property with the identifier of the ODRL Profile.
+#   - When a child Policy inherits from a parent Policy, policy processors must copy the parent Policy's policy-level Assets, Parties and Actions, all profile identifiers, any conflict properties and all Rules into the child Policy.
+#   - When the Policy needs a strategy to resolve conflicts between Permissions and Prohibitions or from merging Policies, policy authors should set the conflict property to one of the values perm, prohibit or invalid.
+#   - When the Policy has the conflict property of perm, policy processors must let the Permission override a conflicting Prohibition.
+#   - When the Policy has the conflict property of prohibit, policy processors must let the Prohibition override a conflicting Permission.
+#   - When the Policy has the conflict property of invalid, or has multiple conflict property values, and its Rules conflict, policy processors must treat the entire Policy as void.
+#   - After the child Policy has inherited from its parent Policies, policy processors may expand the final updated child Policy into atomic Rules by following the validation requirements in the Policy Composition section.
+#   - When the Policy's conflict property is perm, policy processors must let a conflicting Permission override the Prohibition.
+#   - When the Policy's conflict property is prohibit, policy processors must let a conflicting Prohibition override the Permission.
+#   - When the Policy's conflict property is invalid and any conflict is detected, policy processors must treat the entire Policy as void.
+#   - ODRL Profiles may define additional values for the conflict property.
+#   - When a Policy has multiple conflict property values, for example after a Policy merge or inheritance, and there are conflicting Rules, policy processors must treat the entire Policy as void.
+#   - When more details about the Asset are needed, policy authors should use Dublin Core elements or other content metadata to describe more details about an Asset.
+#   - When hasPolicy identifies a Policy for the Asset, policy processors must infer that the identified Asset is the target Asset of all the Rules of the Policy.
+#   - When more details about the Party are needed, policy authors should use the W3C vCard Ontology or the FOAF Vocabulary to describe more details about a Party.
+#   - When assigneeOf has been asserted between a metadata expression and an ODRL Policy, policy processors must infer that the identified Party undertakes the assignee functional role of all the Rules of that Policy.
+#   - When assignerOf has been asserted between a metadata expression and an ODRL Policy, policy processors must infer that the identified Party undertakes the assigner functional role of all the Rules of that Policy.
+#   - Parties bound by a Duty must fulfil the Duty.
+#   - When writing an Assertion Policy, policy authors must include a target Asset, a Party with any functional role, and at least one Permission or Prohibition rule in an Assertion Policy.
+#   - When writing a Privacy Policy, policy authors must include a target Asset, an Assigner Party, an Assignee Party, and at least one Permission or Prohibition rule that includes a Duty in a Privacy Policy.
+#   - When writing a Request Policy, policy authors must include a target Asset, an Assignee Party, and at least one Permission or Prohibition rule in a Request Policy.
+#   - When writing a Ticket Policy, policy authors must include a target Asset and at least one Permission or Prohibition rule in a Ticket Policy.
+#   - When writing a Ticket Policy, policy authors must not include an Assignee in a Ticket Policy.
+#   - Before they receive that Permission, assignees must fulfil the Duty linked to a Permission by the duty property.
+#   - If the original Duty linked to a Permission is not fulfilled, parties must fulfil both the original Duty and its consequence Duty.
+#   - If the Prohibition has been violated by the Action being exercised, parties must fulfil the remedy Duty linked to a Prohibition.
+#   - When handling an andSequence Logical Constraint, ODRL processing systems should plan for unresolvable outcomes such as deadlock and implement mechanisms to resolve them.
+#   - ODRL processing systems must dereference the IRI given as the right operand reference to obtain the actual right operand value.
+#   - When the Policy is written in an RDF encoding, policy authors must use rdf:datatype to give the datatype of a Constraint's right operand.
+#   - When the Policy is written in a JSON-LD encoding, policy authors must use @type to give the datatype of a Constraint's right operand.
+#   - When the operand is andSequence on a Logical Constraint, ODRL processing systems must preserve the order of the list of operand values.
+#   - When the Policy is a Privacy Policy, policy authors should make the target Asset contain or relate to personal information about the Assignee.
+#   - When the Policy is a Privacy Policy, policy authors must make the Duty describe obligations on the Assigner about managing the Asset.
+#   - If the assigner is known, policy authors may include the Party with Assigner function in a Request Policy.
+#   - When the Policy is a Ticket, policy authors may leave the holder of a Ticket unidentified.
+#   - When the Policy is a Ticket, policy authors may identify the holder of a Ticket at some later stage.
+#   - If they exercise the move action on the Asset, assignees must delete the original copy of the Asset after moving it.
+#   - If the Asset is distributed to third parties, assigners and policy authors should use nextPolicy to express the allowable usages by third parties.
+#   - If the display action is to be performed to a wider audience than just the Assignees, policy authors should use the Recipient constraint.
+#   - If the play action is to be performed to a wider audience than just the Assignees, policy authors should use the Recipient constraint.
+#   - If the include action is used, policy authors must use a relation sub-property for the related assets.
+#   - If ensureExclusivity is used as a Duty, policy authors should explicitly indicate the assignee as the party ensuring the exclusivity of the Rule.
+#   - If the result of modifying the asset should be a new asset, policy authors should use the derive or extract action.
+#   - When writing ODRL policy expressions, policy authors should use Constraints that are appropriate for the intended semantics of the LeftOperand.
+#   - If the grantUse action is used, policy authors should agree the nextPolicy with the third party.
+#   - If the grantUse action is used, policy authors should use temporal constraints.
+#   - When exercising some rights granted by the license, parties exercising rights granted by a Creative Commons license must provide the source code, the preferred form for making modifications.
+#   - When the Sharing action from Creative Commons is the one used, parties may make commercial derivatives of an Asset.
+#   - When the Sharing action from Creative Commons is the one used, parties may distribute an Asset only for non-commercial purposes.
+#   - When expressing an Asset in XML, implementers of the XML expression must give an Asset element either uid and relation (with optional type and id), or only idref.
+#   - When expressing a Party in XML, implementers of the XML expression must give a Party element either uid and function (with optional type and id), or only idref.
+#   - When expressing a Permission in XML, implementers of the XML expression must give a Permission element an asset and an action.
+#   - When expressing a Permission in XML, implementers of the XML expression may add constraint, party and duty elements to a Permission element.
+#   - When expressing a Prohibition in XML, implementers of the XML expression must give a Prohibition element an asset and an action.
+#   - When expressing a Prohibition in XML, implementers of the XML expression may add constraint, party and remedy elements to a Prohibition element.
+#   - When expressing a Duty in XML, implementers of the XML expression must give a Duty element an action.
+#   - When expressing a Duty in XML, implementers of the XML expression may add constraint, asset, party and consequence elements to a Duty element.
+#   - When expressing a Duty in XML, implementers of the XML expression must give a Duty element either an optional uid, or a required id, or a required idref, and not both uid and id.
+#   - When expressing a Constraint in XML, implementers of the XML expression must give a Constraint element name, operator, and a rightOperand and/or rightOperandReference, with dataType, unit, status and id optional, or only an idref.
+#   - When expressing a Logical Constraint in XML, implementers of the XML expression must give a Logical Constraint element a name and a rightOperand that lists Constraint identifiers.
+#   - When expressing a Duty in XML, implementers of the XML expression must not use the uid and id attributes together on the same Duty element.
+#   - If the left operand is dateTime, policy authors must give a right operand value of type xsd:date or xsd:dateTime.
+#   - If the left operand is delayPeriod, policy authors may define the point in time that triggers the delay period with another temporal Constraint combined by a Logical Constraint using the odrl:andSequence operand.
+#   - If the left operand is delayPeriod, policy authors must give a right operand value of type xsd:duration.
+#   - If the left operand is delayPeriod, policy authors should use only the eq, gt and gteq operators.
+#   - If the left operand is elapsedTime, policy authors must give a right operand value of type xsd:duration.
+#   - If the left operand is elapsedTime, policy authors should use only the eq, lt and lteq operators.
+#   - If the left operand is meteredTime, policy authors must give a right operand value of type xsd:duration.
+#   - If the left operand is meteredTime, policy authors should use only the eq, lt and lteq operators.
+#   - If the left operand is media, policy authors should not use an IANA MediaType as the media context type.
+#   - If the left operand is payAmount, policy authors must give a right operand value of type xsd:decimal.
+#   - If the left operand is percentage, policy authors must give a right operand value of type xsd:decimal from 0 to 100.
+#   - If the left operand is recipient, policy authors must identify one or more specific Parties or categories of the Party in the right operand.
+#   - If the left operand is spatial, policy authors must use an IRI to represent the geospatial named area value.
+#   - If the left operand is spatial, policy authors must present a code value for the area and the source of the code in the right operand.
+#   - If the left operand is spatialCoordinates, policy authors must include longitude and latitude in the coordinates.
+#   - If the left operand is spatialCoordinates, policy authors may include altitude and the geodetic datum in the coordinates.
+#   - If the left operand is timeInterval, policy authors should use only the eq operator.
+#   - When expressing ODRL in XML, policy authors may put constraint elements in the Policy element, referenced by another constraint element or by a Logical Constraint within a Rule.
+#   - If the Constraint is a Logical Constraint, policy authors must give a Constraint rightOperand that is a list of Constraint identifiers.
+#   - If the Duty is referenced with the id and idref attributes in XML, policy authors must perform the Duty each time it is referenced.
+#   - ODRL Evaluators must consider an odrl:Set policy.
+#   - ODRL Evaluators must not consider an odrl:Offer policy.
+#   - ODRL Evaluators must consider an odrl:Agreement policy in the same way as any other odrl:Set policy.
+#   - ODRL implementers must understand a direct instance of the odrl:Policy class as an odrl:Set policy.
+#   - When the Permission is active on the action in the state of the world, the action belongs to the permitted class of actions, the action's target is the Permission's target or is in its target collection, the action's party is the assignee or is in the assignee collection when an assignee is specifie, parties may perform an action as permitted by a Permission.
+#   - When the evaluator runs in an open system, and the evaluator is given the open behaviour parameter, parties may perform an action that is neither permitted nor prohibited by the Policy.
+#   - When the evaluator runs in a closed system, which is the default, parties must not perform an action that is neither permitted nor prohibited by the Policy.
+#   - ODRL tool builders may describe an action to be evaluated in an Evaluation Request with the properties evaluatedAction, evaluatedParty and evaluatedTarget.
+#   - ODRL tool builders may use the requestParameter property to associate an Evaluation Request with additional contextual information, the RequestParameter.
+#   - When the action complies with a Permission in a given state of the world, which holds when its Constraints and Conditions (duties) are satisfied, the action is one the permission regulates, the target and the assignee (when specified) are correct, and all the refinements are satisfied, parties may perform the action.
+#   - If the Permission is constrained by a condition (duty), parties must perform the compensate action in a Permission's condition (duty) before the permitted action, to get an active permission to perform it.
+#   - If the Prohibition is active, meaning all its Constraints are satisfied, and all its refinements on the action, target and assignee are satisfied by the action, parties must not perform an action that is in the class of actions a Prohibition disallows, on the Prohibition's target (or a member of its target collection), when the Prohibition names an assignee, by that assignee (or a member of its collection).
+#   - If the Constraint is satisfied, for example the action is done before the date the constraint sets, and the permission is the constrained permission in the example, which allows distributing document:1234 until 2018-01-01, parties may perform the permitted action on the target asset, limited in time or space by a Constraint, with no Condition (Duty) attached.
+#   - If the Permission is the constrained permission in the example with no assignee specified, parties may perform the permitted action on the target asset, when the Permission does not specify an assignee.
+#   - If the obligation is to be evaluated, policy authors must give an obligation exactly one assignee property value of type Party.
+#   - Policy authors may include an odrl:consequence of not fulfilling an obligation.
+#   - Policy authors may include an odrl:remedy in a Prohibition.
+#   - When the distribution happens until 2018-01-01, parties may distribute the target asset document:1234.
+#   - When the resolution of the printing action is less than or equal to 1200 dpi, parties may print the target asset document:1234.
+#   - When the policy is the Agreement between assigner and assignee in the constrained prohibition example, and the date is before the first day of 2025, parties must not archive the specified digital asset.
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0> a owl:Ontology ;
+  dct:title "Checks for Publishing test (will be removed)" ;
+  owl:versionInfo "1.0" ;
+  dct:source <https://opencontrols.ai/ontology/8dt2n8> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#xffd9a00b> a sh:NodeShape ;
+  sh:name "xffd9a00b" ;
+  sh:message "Nothing is both an offer and an agreement." ;
+  sh:severity sh:Violation ;
+  dct:source "\"An ODRL Policy of subclass Offer represents Rules that are being offered from assigner Parties.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class > 2.1.2 Offer Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Agreement> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Offer> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x869e1e82> a sh:NodeShape ;
+  sh:name "x869e1e82" ;
+  sh:message "Nothing is both a conflict strategy and a rule." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Policy MAY have none or one conflict property values (of type ConflictTerm) for Conflict Strategy Preferences indicating how to handle Policy conflicts.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#ConflictStrategy> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x48f4547e> a sh:NodeShape ;
+  sh:name "x48f4547e" ;
+  sh:message "Nothing is both a constraint and a rule." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A boolean/logical expression that refines an Action and Party/Asset collection or the conditions applicable to a Rule.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 1. Introduction > 1.3 Terminology)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Constraint> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x3992bebc> a sh:NodeShape ;
+  sh:name "x3992bebc" ;
+  sh:message "Nothing is both a policy and a constraint." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A group of one or more Rules\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 1. Introduction > 1.3 Terminology)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Constraint> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x44534543> a sh:NodeShape ;
+  sh:name "x44534543" ;
+  sh:message "Nothing is both a failure link and a constraint." ;
+  sh:severity sh:Violation ;
+  dct:source "\"The remedy property (a sub-property of the failure property) expresses an agreed obligation that MUST be fulfilled in the case that the Prohibition has been infringed.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.2 Prohibition Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Constraint> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#FailureLink> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#xeed2f776> a sh:NodeShape ;
+  sh:name "xeed2f776" ;
+  sh:message "Nothing is both a permission and a duty." ;
+  sh:severity sh:Violation ;
+  dct:source "\"Permission - The ability to exercise an Action over an Asset. The Permission MAY also have the duty property that expresses an agreed Action that MUST be exercised (as a pre-condition to be granted the Permission).\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Duty> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Permission> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#xa283c957> a sh:NodeShape ;
+  sh:name "xa283c957" ;
+  sh:message "Nothing is both a prohibition and a duty." ;
+  sh:severity sh:Violation ;
+  dct:source "\"Prohibition - The inability to exercise an Action over an Asset.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Duty> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Prohibition> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x72f79ff7> a sh:NodeShape ;
+  sh:name "x72f79ff7" ;
+  sh:message "Nothing is both a permission and a prohibition." ;
+  sh:severity sh:Violation ;
+  dct:source "\"Permission - The ability to exercise an Action over an Asset. The Permission MAY also have the duty property that expresses an agreed Action that MUST be exercised (as a pre-condition to be granted the Permission).\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Permission> ;
+  sh:not [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Prohibition> ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x2515fd9f> a sh:NodeShape ;
+  sh:name "x2515fd9f" ;
+  sh:message "Every policy has at least one rule." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Policy MUST have at least one permission, prohibition, or obligation property values of type Rule.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Policy> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every policy has at least one rule." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> ] ; sh:qualifiedMinCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x5368b4bb> a sh:NodeShape ;
+  sh:name "x5368b4bb" ;
+  sh:message "Every set has at least one asset." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Set Policy MUST contain a target Asset, and at least one Rule. A Set Policy is the default Policy subclass.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.2 Policy Subclasses > 3.2.3 Set)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Set> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every set has at least one asset." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ] ; sh:qualifiedMinCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x1f9ddb4a> a sh:NodeShape ;
+  sh:name "x1f9ddb4a" ;
+  sh:message "Every set has at least one rule." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Set Policy MUST contain a target Asset, and at least one Rule. A Set Policy is the default Policy subclass.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.2 Policy Subclasses > 3.2.3 Set)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Set> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every set has at least one rule." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> ] ; sh:qualifiedMinCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x72d03158> a sh:NodeShape ;
+  sh:name "x72d03158" ;
+  sh:message "Every offer has exactly 1 assigner." ;
+  sh:severity sh:Violation ;
+  dct:source "\"MUST have one assigner property value (of type Party) to indicate the functional role in the same Rules.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class > 2.1.2 Offer Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Offer> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every offer has exactly 1 assigner." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Assigner> ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#xe4f10e72> a sh:NodeShape ;
+  sh:name "xe4f10e72" ;
+  sh:message "Every agreement has exactly 1 assignee." ;
+  sh:severity sh:Violation ;
+  dct:source "\"MUST have one assignee property value (of type Party) to indicate the functional role in the same Rules.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class > 2.1.3 Agreement Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Agreement> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every agreement has exactly 1 assignee." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Assignee> ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x9e928af9> a sh:NodeShape ;
+  sh:name "x9e928af9" ;
+  sh:message "Every rule has exactly 1 action." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Rule MUST have one action property value of type Action.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Rule> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every rule has exactly 1 action." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Action> ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x439f4d49> a sh:NodeShape ;
+  sh:name "x439f4d49" ;
+  sh:message "Every permission has at least one asset." ;
+  sh:severity sh:Violation ;
+  dct:source "\"The ability to perform an Action over an Asset.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.9 Permission > 3.9.1 Permission)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Permission> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every permission has at least one asset." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ] ; sh:qualifiedMinCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#xaa82f0ef> a sh:NodeShape ;
+  sh:name "xaa82f0ef" ;
+  sh:message "No policy has more than 1 conflict strategy." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Policy MAY have none or one conflict property values (of type ConflictTerm) for Conflict Strategy Preferences indicating how to handle Policy conflicts.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Policy> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "No policy has more than 1 conflict strategy." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#ConflictStrategy> ] ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x951b462b> a sh:NodeShape ;
+  sh:name "x951b462b" ;
+  sh:message "Every permission has target exactly 1 asset." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Permission MUST have one target property value of type Asset.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.1 Permission Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Permission> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#hasTarget> ; sh:message "Every permission has target exactly 1 asset." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x31006d56> a sh:NodeShape ;
+  sh:name "x31006d56" ;
+  sh:message "No duty has target more than 1 asset." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Duty MAY have none or one target property values (of type Asset) to indicate the Asset that is the primary subject to which the Duty directly applies.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.3 Duty Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Duty> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#hasTarget> ; sh:message "No duty has target more than 1 asset." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ] ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x29eaa4ad> a sh:NodeShape ;
+  sh:name "x29eaa4ad" ;
+  sh:message "Every logical constraint has at least one constraint." ;
+  sh:severity sh:Violation ;
+  dct:source "\"This property MUST only be used for Logical Constraints, and the list of operand values MUST be Constraint instances.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.17 Logical Constraint Operands > 3.17.1 Or)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#LogicalConstraint> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#has> ; sh:message "Every logical constraint has at least one constraint." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> ] ; sh:qualifiedMinCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x02fad8de> a sh:NodeShape ;
+  sh:name "x02fad8de" ;
+  sh:message "Every prohibition has target at least one asset." ;
+  sh:severity sh:Violation ;
+  dct:source "\"The Prohibition element contains the following elements: asset (REQUIRED) action (REQUIRED) constraint party remedy\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Prohibition> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#hasTarget> ; sh:message "Every prohibition has target at least one asset." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ] ; sh:qualifiedMinCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x841b2644> a sh:NodeShape ;
+  sh:name "x841b2644" ;
+  sh:message "No duty has assigner more than 1 party." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Duty MAY have none or one assigner and/or assignee property values (of type Party) for functional roles.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.3 Duty Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Duty> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#hasAssigner> ; sh:message "No duty has assigner more than 1 party." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Party> ] ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#x198c5409> a sh:NodeShape ;
+  sh:name "x198c5409" ;
+  sh:message "No prohibition has assigner more than 1 party." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Prohibition MAY have none or one assigner and/or assignee property values (of type Party) for functional roles.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.2 Prohibition Class)" ;
+  sh:targetClass <https://opencontrols.ai/ontology/8dt2n8#Prohibition> ;
+  sh:property [ sh:path <https://opencontrols.ai/ontology/8dt2n8#hasAssigner> ; sh:message "No prohibition has assigner more than 1 party." ; sh:qualifiedValueShape [ sh:class <https://opencontrols.ai/ontology/8dt2n8#Party> ] ; sh:qualifiedMaxCount 1 ] .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#dataType-from> a sh:NodeShape ;
+  sh:name "dataType-from" ;
+  sh:message "Only Constraint has \"data type\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"The datatype of the value of the rightOperand or rightOperandReference of a Constraint.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.12 Datatype)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#dataType> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#dataType-to> a sh:NodeShape ;
+  sh:name "dataType-to" ;
+  sh:message "\"data type\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"The datatype of the value of the rightOperand or rightOperandReference of a Constraint.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.12 Datatype)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#dataType> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasConsequence-from> a sh:NodeShape ;
+  sh:name "hasConsequence-from" ;
+  sh:message "Only Duty has \"has consequence\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Duty MAY have none, one or many consequence property values of type Duty only when the Duty is referenced by a Rule with the duty or obligation properties.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.3 Duty Class)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasConsequence> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Duty> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasConsequence-to> a sh:NodeShape ;
+  sh:name "hasConsequence-to" ;
+  sh:message "\"has consequence\" points only to Duty." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Duty MAY have none, one or many consequence property values of type Duty only when the Duty is referenced by a Rule with the duty or obligation properties.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.3 Duty Class)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasConsequence> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Duty> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasFailure-from> a sh:NodeShape ;
+  sh:name "hasFailure-from" ;
+  sh:message "Only Rule has \"has failure\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Rule MAY have none, one or many failure sub-property values of type Rule.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasFailure> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasFailure-to> a sh:NodeShape ;
+  sh:name "hasFailure-to" ;
+  sh:message "\"has failure\" points only to Rule." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Rule MAY have none, one or many failure sub-property values of type Rule.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasFailure> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasFunction-from> a sh:NodeShape ;
+  sh:name "hasFunction-from" ;
+  sh:message "Only Rule has \"has function\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"An ODRL validator MUST support the following sub-properties of function:\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.3 Party Class > 2.3.1 Function Property)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasFunction> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasFunction-to> a sh:NodeShape ;
+  sh:name "hasFunction-to" ;
+  sh:message "\"has function\" points only to Party." ;
+  sh:severity sh:Warning ;
+  dct:source "\"An ODRL validator MUST support the following sub-properties of function:\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.3 Party Class > 2.3.1 Function Property)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasFunction> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Party> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasObligation-from> a sh:NodeShape ;
+  sh:name "hasObligation-from" ;
+  sh:message "Only Policy has \"has obligation\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Policy MAY include an obligation to fulfil a Duty.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.4 Obligation property with a Policy)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasObligation> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasObligation-to> a sh:NodeShape ;
+  sh:name "hasObligation-to" ;
+  sh:message "\"has obligation\" points only to Duty." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Policy MAY include an obligation to fulfil a Duty.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.4 Obligation property with a Policy)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasObligation> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Duty> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasPermission-from> a sh:NodeShape ;
+  sh:name "hasPermission-from" ;
+  sh:message "Only Policy has \"has permission\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Relates an individual Permission to a Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.9 Permission > 3.9.2 Has Permission)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasPermission> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasPermission-to> a sh:NodeShape ;
+  sh:name "hasPermission-to" ;
+  sh:message "\"has permission\" points only to Permission." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Relates an individual Permission to a Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.9 Permission > 3.9.2 Has Permission)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasPermission> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Permission> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasProhibition-from> a sh:NodeShape ;
+  sh:name "hasProhibition-from" ;
+  sh:message "Only Policy has \"has prohibition\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Relates an individual Prohibition to a Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.10 Prohibition > 3.10.2 Has Prohibition)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasProhibition> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasProhibition-to> a sh:NodeShape ;
+  sh:name "hasProhibition-to" ;
+  sh:message "\"has prohibition\" points only to Prohibition." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Relates an individual Prohibition to a Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.10 Prohibition > 3.10.2 Has Prohibition)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasProhibition> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Prohibition> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasRemedy-from> a sh:NodeShape ;
+  sh:name "hasRemedy-from" ;
+  sh:message "Only Prohibition has \"has remedy\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Prohibition MAY have none, one, or more remedy property values of type Duty.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.2 Prohibition Class)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasRemedy> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Prohibition> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasRemedy-to> a sh:NodeShape ;
+  sh:name "hasRemedy-to" ;
+  sh:message "\"has remedy\" points only to Duty." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Prohibition MAY have none, one, or more remedy property values of type Duty.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.6 Rule Class > 2.6.2 Prohibition Class)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasRemedy> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Duty> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasTarget-from> a sh:NodeShape ;
+  sh:name "hasTarget-from" ;
+  sh:message "Only Rule has \"has target\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"An ODRL validator MUST support the following sub-properties of relation:\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.2 Asset Class > 2.2.1 Relation Property)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasTarget> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#hasTarget-to> a sh:NodeShape ;
+  sh:name "hasTarget-to" ;
+  sh:message "\"has target\" points only to Asset." ;
+  sh:severity sh:Warning ;
+  dct:source "\"An ODRL validator MUST support the following sub-properties of relation:\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.2 Asset Class > 2.2.1 Relation Property)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#hasTarget> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#inheritFrom-from> a sh:NodeShape ;
+  sh:name "inheritFrom-from" ;
+  sh:message "Only Policy has \"inherit from\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Policy MAY have none, one, or many inheritFrom property values (of type IRI [rfc3987]) to identify the parent Policy from which this child Policy inherits from.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#inheritFrom> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#inheritFrom-to> a sh:NodeShape ;
+  sh:name "inheritFrom-to" ;
+  sh:message "\"inherit from\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Policy MAY have none, one, or many inheritFrom property values (of type IRI [rfc3987]) to identify the parent Policy from which this child Policy inherits from.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#inheritFrom> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#isAssigneeOf-from> a sh:NodeShape ;
+  sh:name "isAssigneeOf-from" ;
+  sh:message "Only Party has \"is assignee of\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Note: | When assigneeOf has been asserted between a metadata expression and an ODRL Policy, the Party being identified MUST be inferred to undertake the assignee functional role of all the Rules of that Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.7 Party Functions > 3.7.3 Assignee Of)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#isAssigneeOf> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Party> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#isAssigneeOf-to> a sh:NodeShape ;
+  sh:name "isAssigneeOf-to" ;
+  sh:message "\"is assignee of\" points only to Policy." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Note: | When assigneeOf has been asserted between a metadata expression and an ODRL Policy, the Party being identified MUST be inferred to undertake the assignee functional role of all the Rules of that Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.7 Party Functions > 3.7.3 Assignee Of)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#isAssigneeOf> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#isAssignerOf-from> a sh:NodeShape ;
+  sh:name "isAssignerOf-from" ;
+  sh:message "Only Party has \"is assigner of\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Note: | When assignerOf has been asserted between a metadata expression and an ODRL Policy, the Party being identified MUST be inferred to undertake the assigner functional role of all the Rules of that Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.7 Party Functions > 3.7.4 Assigner Of)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#isAssignerOf> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Party> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#isAssignerOf-to> a sh:NodeShape ;
+  sh:name "isAssignerOf-to" ;
+  sh:message "\"is assigner of\" points only to Policy." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Note: | When assignerOf has been asserted between a metadata expression and an ODRL Policy, the Party being identified MUST be inferred to undertake the assigner functional role of all the Rules of that Policy.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.7 Party Functions > 3.7.4 Assigner Of)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#isAssignerOf> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#leftOperand-from> a sh:NodeShape ;
+  sh:name "leftOperand-from" ;
+  sh:message "Only Constraint has \"left operand\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Right operand value MUST be an xsd:date or xsd:dateTime as defined by [xmlschema11-2].\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 4. ODRL Common Vocabulary > 4.5 Constraint Left Operands > 4.5.6 Datetime)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#leftOperand> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#leftOperand-to> a sh:NodeShape ;
+  sh:name "leftOperand-to" ;
+  sh:message "\"left operand\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"Right operand value MUST be an xsd:date or xsd:dateTime as defined by [xmlschema11-2].\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 4. ODRL Common Vocabulary > 4.5 Constraint Left Operands > 4.5.6 Datetime)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#leftOperand> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#operator-from> a sh:NodeShape ;
+  sh:name "operator-from" ;
+  sh:message "Only Constraint has \"operator\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"Note: | Only the eq, gt, gteq operators SHOULD be used.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 4. ODRL Common Vocabulary > 4.5 Constraint Left Operands > 4.5.7 Delay Period)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#operator> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#operator-to> a sh:NodeShape ;
+  sh:name "operator-to" ;
+  sh:message "\"operator\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"Note: | Only the eq, gt, gteq operators SHOULD be used.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 4. ODRL Common Vocabulary > 4.5 Constraint Left Operands > 4.5.7 Delay Period)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#operator> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#profile-from> a sh:NodeShape ;
+  sh:name "profile-from" ;
+  sh:message "Only Policy has \"profile\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Policy MAY have none, one, or many profile property values (of type IRI [rfc3987]) to identify the ODRL Profile that this Policy conforms to.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#profile> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#profile-to> a sh:NodeShape ;
+  sh:name "profile-to" ;
+  sh:message "\"profile\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Policy MAY have none, one, or many profile property values (of type IRI [rfc3987]) to identify the ODRL Profile that this Policy conforms to.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#profile> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#relation-from> a sh:NodeShape ;
+  sh:name "relation-from" ;
+  sh:message "Only Asset has \"relation\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"relation - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#relation> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#relation-to> a sh:NodeShape ;
+  sh:name "relation-to" ;
+  sh:message "\"relation\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"relation - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#relation> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#replaces-from> a sh:NodeShape ;
+  sh:name "replaces-from" ;
+  sh:message "Only Policy has \"replaces\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"none or one dc:replaces property values (of type Policy) - the identifier of a Policy that this Policy supersedes.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.8 Policy Metadata)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#replaces> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#replaces-to> a sh:NodeShape ;
+  sh:name "replaces-to" ;
+  sh:message "\"replaces\" points only to Policy." ;
+  sh:severity sh:Warning ;
+  dct:source "\"none or one dc:replaces property values (of type Policy) - the identifier of a Policy that this Policy supersedes.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.8 Policy Metadata)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#replaces> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#rightOperandReference-from> a sh:NodeShape ;
+  sh:name "rightOperandReference-from" ;
+  sh:message "Only Constraint has \"right operand reference\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A reference to a web resource providing the value for the right operand of a Constraint.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.8 Has Right Operand Reference)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#rightOperandReference> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#rightOperandReference-to> a sh:NodeShape ;
+  sh:name "rightOperandReference-to" ;
+  sh:message "\"right operand reference\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A reference to a web resource providing the value for the right operand of a Constraint.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.8 Has Right Operand Reference)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#rightOperandReference> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#source-from> a sh:NodeShape ;
+  sh:name "source-from" ;
+  sh:message "Only Asset Collection that is also Party Collection has \"source\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"An AssetCollection MAY have one source property value (of type IRI [rfc3987]) to reference the AssetCollection.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.2 Asset Class) | \"A PartyCollection MAY have one source property value (of type IRI [rfc3987]) to reference the PartyCollection.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.3 Party Class)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#source> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#AssetCollection> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#PartyCollection> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#source-to> a sh:NodeShape ;
+  sh:name "source-to" ;
+  sh:message "\"source\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"An AssetCollection MAY have one source property value (of type IRI [rfc3987]) to reference the AssetCollection.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.2 Asset Class) | \"A PartyCollection MAY have one source property value (of type IRI [rfc3987]) to reference the PartyCollection.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.3 Party Class)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#source> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#status-from> a sh:NodeShape ;
+  sh:name "status-from" ;
+  sh:message "Only Constraint has \"status\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"the value generated from the leftOperand action or a value related to the leftOperand set as the reference for the comparison.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.13 Status)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#status> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#status-to> a sh:NodeShape ;
+  sh:name "status-to" ;
+  sh:message "\"status\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"the value generated from the leftOperand action or a value related to the leftOperand set as the reference for the comparison.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.13 Status)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#status> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#type-from> a sh:NodeShape ;
+  sh:name "type-from" ;
+  sh:message "Only Asset that is also Party has \"type\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"type - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML) | \"type - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#type> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Party> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#type-to> a sh:NodeShape ;
+  sh:name "type-to" ;
+  sh:message "\"type\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"type - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML) | \"type - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#type> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#uid-from> a sh:NodeShape ;
+  sh:name "uid-from" ;
+  sh:message "Only Policy that is also Asset that is also Rule that is also Constraint that is also Duty has \"uid\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"A Policy MUST have one uid property value (of type IRI [rfc3987]) to identify the Policy.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class) | \"An Asset SHOULD have one uid property value (of type IRI [rfc3987]) to identify the Asset.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.2 Asset Class) | \"Domain: | Asset, Constraint, LogicalConstraint, Party, Policy, Rule\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.1 Policy > 3.1.2 Unique Identifier) | \"Domain: | Asset, Constraint, LogicalConstraint, Party, Policy, Rule\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.1 Policy > 3.1.2 Unique Identifier) | \"uid - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#uid> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Policy> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Asset> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Rule> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Duty> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#uid-to> a sh:NodeShape ;
+  sh:name "uid-to" ;
+  sh:message "\"uid\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"A Policy MUST have one uid property value (of type IRI [rfc3987]) to identify the Policy.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.1 Policy Class) | \"An Asset SHOULD have one uid property value (of type IRI [rfc3987]) to identify the Asset.\" (ODRL Information Model 2.2, ODRL Information Model 2.2 > 2. ODRL Information Model > 2.2 Asset Class) | \"Domain: | Asset, Constraint, LogicalConstraint, Party, Policy, Rule\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.1 Policy > 3.1.2 Unique Identifier) | \"Domain: | Asset, Constraint, LogicalConstraint, Party, Policy, Rule\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.1 Policy > 3.1.2 Unique Identifier) | \"uid - an IRI\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 5. Vocabulary Expression > 5.3 XML)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#uid> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#unit-from> a sh:NodeShape ;
+  sh:name "unit-from" ;
+  sh:message "Only Constraint has \"unit\"." ;
+  sh:severity sh:Warning ;
+  dct:source "\"The unit of measurement of the value of the rightOperand or rightOperandReference of a Constraint.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.11 Unit)" ;
+  sh:targetSubjectsOf <https://opencontrols.ai/ontology/8dt2n8#unit> ;
+  sh:class <https://opencontrols.ai/ontology/8dt2n8#Constraint> .
+
+<https://opencontrols.ai/ontology/8dt2n8/checks/1.0#unit-to> a sh:NodeShape ;
+  sh:name "unit-to" ;
+  sh:message "\"unit\" points only to xsd:string." ;
+  sh:severity sh:Violation ;
+  dct:source "\"The unit of measurement of the value of the rightOperand or rightOperandReference of a Constraint.\" (ODRL Vocabulary & Expression 2.2, ODRL Vocabulary & Expression 2.2 > 3. ODRL Core Vocabulary > 3.14 Constraint > 3.14.11 Unit)" ;
+  sh:targetObjectsOf <https://opencontrols.ai/ontology/8dt2n8#unit> ;
+  sh:datatype <http://www.w3.org/2001/XMLSchema#string> .

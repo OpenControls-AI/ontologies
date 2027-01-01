@@ -8,6 +8,7 @@ Ontologies published by OpenControls. Each one names the things that matter in a
 | Name | ID | Latest version | Read it |
 |---|---|---|---|
 | [ODRL Policy Language Specifications](kah2g1/) | `kah2g1` | 1.0 | [Web pages](https://opencontrols-ai.github.io/ontologies/kah2g1/) |
+| [Publishing test (will be removed)](8dt2n8/) | `8dt2n8` | 1.0 | [Web pages](https://opencontrols-ai.github.io/ontologies/8dt2n8/) |
 <!-- end of list -->
 
 ## Where things are
