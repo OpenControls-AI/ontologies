@@ -1,0 +1,467 @@
+{
+  "Action": {
+    "@type": "Action",
+    "schemaVersion": 1,
+    "description": "An operation that can be exercised on an Asset, where a rule on an encompassing action is inherited by the actions included in it.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "implies": {
+      "@type": "Action"
+    },
+    "isIncludedIn": {
+      "@type": "Action"
+    },
+    "name": {
+      "type": "String"
+    }
+  },
+  "Agreement": {
+    "@type": "Agreement",
+    "schemaVersion": 1,
+    "description": "A Policy that grants rules over an asset from an assigner to an assignee.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "conflict": {
+      "type": "String"
+    },
+    "conflictStrategy": {
+      "type": "String"
+    },
+    "conformsTo": {
+      "@type": "Profile"
+    },
+    "inheritFrom": {
+      "type": "String"
+    },
+    "inheritsFrom": {
+      "@type": "Policy"
+    },
+    "profile": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Asset": {
+    "@type": "Asset",
+    "schemaVersion": 1,
+    "description": "A resource or collection of resources that is the subject of a Rule.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Assignee": {
+    "@type": "Assignee",
+    "schemaVersion": 1,
+    "description": "The Party that receives a Rule.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Assigner": {
+    "@type": "Assigner",
+    "schemaVersion": 1,
+    "description": "The Party that issues a Rule.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "CommonVocabulary": {
+    "@type": "CommonVocabulary",
+    "schemaVersion": 1,
+    "description": "A set of generic terms, defined in the ODRL Common Vocabulary, that ODRL Profiles may re-use.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "CompactPolicy": {
+    "@type": "CompactPolicy",
+    "schemaVersion": 1,
+    "description": "A Policy written in a short form where action, target, assigner and assignee shared by all Rules are stated once at policy level, with the same meaning as its atomic form.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "conflict": {
+      "type": "String"
+    },
+    "conflictStrategy": {
+      "type": "String"
+    },
+    "conformsTo": {
+      "@type": "Profile"
+    },
+    "inheritFrom": {
+      "type": "String"
+    },
+    "inheritsFrom": {
+      "@type": "Policy"
+    },
+    "profile": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "ConflictStrategy": {
+    "@type": "ConflictStrategy",
+    "schemaVersion": 1,
+    "description": "A Policy setting, given by the conflict property as perm, prohibit or invalid, that decides how conflicts between Permissions and Prohibitions are resolved.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "Consequence": {
+    "@type": "Consequence",
+    "schemaVersion": 1,
+    "description": "A Duty that a failed Duty refers to through the consequence property and that must also be fulfilled when that Duty is not.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "hasConsequence": {
+      "@type": "Consequence"
+    },
+    "uid": {
+      "type": "String"
+    },
+    "hasAssignee": {
+      "@type": "Party"
+    },
+    "hasAssigner": {
+      "@type": "Party"
+    }
+  },
+  "Constraint": {
+    "@type": "Constraint",
+    "schemaVersion": 1,
+    "description": "A boolean expression that compares a left operand and a right operand with one operator, where all constraints on the same rule must hold.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "assetPercentage": {
+      "type": "Decimal"
+    },
+    "count": {
+      "type": "Decimal"
+    },
+    "datetime": {
+      "type": "Date"
+    },
+    "leftOperand": {
+      "type": "String"
+    },
+    "paymentAmount": {
+      "type": "Decimal"
+    },
+    "rightOperand": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    },
+    "unit": {
+      "type": "String"
+    }
+  },
+  "CoreVocabulary": {
+    "@type": "CoreVocabulary",
+    "schemaVersion": 1,
+    "description": "The minimally supported set of terms represented by the ODRL Information Model.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "Duty": {
+    "@type": "Duty",
+    "schemaVersion": 1,
+    "description": "A Rule that states the obligation to perform an Action.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "hasConsequence": {
+      "@type": "Consequence"
+    },
+    "uid": {
+      "type": "String"
+    },
+    "hasAssignee": {
+      "@type": "Party"
+    },
+    "hasAssigner": {
+      "@type": "Party"
+    }
+  },
+  "Inheritance": {
+    "@type": "Inheritance",
+    "schemaVersion": 1,
+    "description": "A link, given by the inheritFrom property, through which a child Policy takes over the rules and policy-level properties of one or more parent Policies.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "LogicalConstraint": {
+    "@type": "LogicalConstraint",
+    "schemaVersion": 1,
+    "description": "A Constraint that combines two or more existing Constraints with a logical operand.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "assetPercentage": {
+      "type": "Decimal"
+    },
+    "count": {
+      "type": "Decimal"
+    },
+    "datetime": {
+      "type": "Date"
+    },
+    "leftOperand": {
+      "type": "String"
+    },
+    "paymentAmount": {
+      "type": "Decimal"
+    },
+    "rightOperand": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    },
+    "unit": {
+      "type": "String"
+    }
+  },
+  "Offer": {
+    "@type": "Offer",
+    "schemaVersion": 1,
+    "description": "A Policy that proposes rules over an asset from an assigner to a wider audience without granting them.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "conflict": {
+      "type": "String"
+    },
+    "conflictStrategy": {
+      "type": "String"
+    },
+    "conformsTo": {
+      "@type": "Profile"
+    },
+    "inheritFrom": {
+      "type": "String"
+    },
+    "inheritsFrom": {
+      "@type": "Policy"
+    },
+    "profile": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Operator": {
+    "@type": "Operator",
+    "schemaVersion": 1,
+    "description": "A relational comparison that links the left operand of a Constraint to its right operand.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "Party": {
+    "@type": "Party",
+    "schemaVersion": 1,
+    "description": "A person, group, organisation or agent, or a collection of them, that takes a functional role in a Rule.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Permission": {
+    "@type": "Permission",
+    "schemaVersion": 1,
+    "description": "A Rule that gives the ability to perform an Action over an Asset.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "hasAssignee": {
+      "@type": "Party"
+    },
+    "hasAssigner": {
+      "@type": "Party"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Policy": {
+    "@type": "Policy",
+    "schemaVersion": 1,
+    "description": "A document that holds a non-empty group of Permissions, Prohibitions and Duties and is identified by a uid.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "conflict": {
+      "type": "String"
+    },
+    "conflictStrategy": {
+      "type": "String"
+    },
+    "conformsTo": {
+      "@type": "Profile"
+    },
+    "inheritFrom": {
+      "type": "String"
+    },
+    "inheritsFrom": {
+      "@type": "Policy"
+    },
+    "profile": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "PolicySubclass": {
+    "@type": "PolicySubclass",
+    "schemaVersion": 1,
+    "description": "A kind of Policy that fixes which assets, parties and rules the Policy must contain and whether it grants anything.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "Profile": {
+    "@type": "Profile",
+    "schemaVersion": 1,
+    "description": "A community or sector vocabulary that extends the ODRL Core Vocabulary with new terms.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    }
+  },
+  "Prohibition": {
+    "@type": "Prohibition",
+    "schemaVersion": 1,
+    "description": "A Rule that states the inability to perform an Action over an Asset.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "hasRemedy": {
+      "@type": "Remedy"
+    },
+    "hasAssignee": {
+      "@type": "Party"
+    },
+    "hasAssigner": {
+      "@type": "Party"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Remedy": {
+    "@type": "Remedy",
+    "schemaVersion": 1,
+    "description": "A Duty that a Prohibition refers to through the remedy property and that must be fulfilled if that Prohibition is infringed.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "hasConsequence": {
+      "@type": "Consequence"
+    },
+    "uid": {
+      "type": "String"
+    },
+    "hasAssignee": {
+      "@type": "Party"
+    },
+    "hasAssigner": {
+      "@type": "Party"
+    }
+  },
+  "Rule": {
+    "@type": "Rule",
+    "schemaVersion": 1,
+    "description": "A statement in a Policy that allows, forbids or requires one action, sharing the common traits of Permission, Prohibition and Duty.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "hasAssignee": {
+      "@type": "Party"
+    },
+    "hasAssigner": {
+      "@type": "Party"
+    },
+    "uid": {
+      "type": "String"
+    }
+  },
+  "Set": {
+    "@type": "Set",
+    "schemaVersion": 1,
+    "description": "A Policy that expresses any combination of rules and grants no privileges to any party.",
+    "@id": {
+      "description": "The address of this record.",
+      "type": "URL"
+    },
+    "conflict": {
+      "type": "String"
+    },
+    "conflictStrategy": {
+      "type": "String"
+    },
+    "conformsTo": {
+      "@type": "Profile"
+    },
+    "inheritFrom": {
+      "type": "String"
+    },
+    "inheritsFrom": {
+      "@type": "Policy"
+    },
+    "profile": {
+      "type": "String"
+    },
+    "uid": {
+      "type": "String"
+    }
+  }
+}
